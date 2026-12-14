@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资料哭 1.0.100 下载</title>
+<style>
+  :root{
+    --bg:#FBF8F3;--card:#FFFFFF;--ink:#2B2622;--sub:#8A8178;--line:#EFE8DE;
+    --brand:#D4381F;--brand-soft:#FBE9E5;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    display:flex;justify-content:center;padding:28px 18px 40px;
+  }
+  .wrap{width:100%;max-width:420px}
+  .head{text-align:center;margin-bottom:22px}
+  .logo{
+    width:64px;height:64px;border-radius:20px;background:var(--brand);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;
+    letter-spacing:1px;margin:0 auto 14px;box-shadow:0 8px 20px rgba(212,56,31,.22);
+  }
+  h1{font-size:22px;margin:0 0 6px;font-weight:600}
+  .sub{font-size:13px;color:var(--sub);line-height:1.6;margin:0}
+  .tip{display:none;background:var(--brand-soft);color:#8C2C18;border-radius:14px;
+    padding:12px 14px;font-size:13px;line-height:1.6;margin-bottom:16px}
+  .card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;
+    border:1px solid var(--line);box-shadow:0 2px 10px rgba(43,38,34,.04)}
+  .card.active{border-color:var(--brand);box-shadow:0 6px 22px rgba(212,56,31,.13)}
+  .row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .ico{width:42px;height:42px;border-radius:13px;flex:none;background:var(--brand-soft);
+    color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:19px}
+  .meta{flex:1;min-width:0}
+  .meta .t{font-size:15px;font-weight:600;margin-bottom:3px}
+  .meta .d{font-size:12px;color:var(--sub)}
+  .tag{font-size:11px;color:var(--brand);background:var(--brand-soft);border-radius:8px;
+    padding:3px 7px;margin-left:6px;font-weight:500}
+  a.btn{display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;
+    background:var(--brand);color:#fff;text-decoration:none;font-size:15px;font-weight:600;
+    transition:transform .12s ease,opacity .12s ease}
+  a.btn:active{transform:scale(.985);opacity:.92}
+  a.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand);margin-top:8px;font-size:13px;height:40px}
+  .note{font-size:11.5px;color:var(--sub);line-height:1.7;text-align:center;margin-top:22px}
+  .note code{background:#F2ECE3;border-radius:5px;padding:1px 5px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo">哭</div>
+    <h1>资料哭 1.0.100</h1>
+    <p class="sub">课程资料 · 课堂录音转写 · 离线刷题<br>本地优先，资料不上云</p>
+  </div>
+
+  <div class="tip" id="wxTip">
+    微信里点下载会被拦。<b>点右上角 ··· → 在浏览器打开</b>，再点下载。
+  </div>
+
+  <div class="card" id="cardAndroid">
+    <div class="row">
+      <div class="ico">🤖</div>
+      <div class="meta">
+        <div class="t">安卓版<span class="tag" id="tagA" style="display:none">当前设备</span></div>
+        <div class="d">arm64 · 67 MB · 需 Android 7.0+<br>语音模型首次使用时单独下载</div>
+      </div>
+    </div>
+    <a class="btn" id="dlA" href="https://github.com/yangzhisheng594-ux/zlk-assets/releases/download/pkgs/ziliaoku-1.0.100-android-shell.apk">下载 APK</a>
+    <a class="btn ghost" id="mirA" href="https://ghfast.top/https://github.com/yangzhisheng594-ux/zlk-assets/releases/download/pkgs/ziliaoku-1.0.100-android-shell.apk">下不动？走镜像</a>
+  </div>
+
+  <div class="card" id="cardWindows">
+    <div class="row">
+      <div class="ico">💻</div>
+      <div class="meta">
+        <div class="t">电脑版<span class="tag" id="tagW" style="display:none">当前设备</span></div>
+        <div class="d">Windows x64 · 21 MB · 需 Win10 及以上<br>语音包 / OCR 包首次使用时单独下载</div>
+      </div>
+    </div>
+    <a class="btn" id="dlW" href="https://github.com/yangzhisheng594-ux/zlk-assets/releases/download/pkgs/ziliaoku-1.0.100-windows-shell.exe">下载安装包</a>
+    <a class="btn ghost" id="mirW" href="https://ghfast.top/https://github.com/yangzhisheng594-ux/zlk-assets/releases/download/pkgs/ziliaoku-1.0.100-windows-shell.exe">下不动？走镜像</a>
+  </div>
+
+  <p class="note">
+    安卓首次安装需允许「安装未知来源应用」<br>
+    版本 1.0.100 · 遇到问题找 <code>狮山优校通</code>
+  </p>
+</div>
+
+<script>
+(function(){
+  var ua=navigator.userAgent;
+  var isWx=/MicroMessenger/i.test(ua), isAndroid=/Android/i.test(ua), isWin=/Windows/i.test(ua);
+  if(isWx) document.getElementById('wxTip').style.display='block';
+  if(isAndroid){
+    var c=document.getElementById('cardAndroid');
+    c.classList.add('active');
+    document.getElementById('tagA').style.display='inline';
+    c.scrollIntoView({block:'center'});
+  } else if(isWin){
+    document.getElementById('cardWindows').classList.add('active');
+    document.getElementById('tagW').style.display='inline';
+  }
+})();
+</script>
+</body>
+</html>
