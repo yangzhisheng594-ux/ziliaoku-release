@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>资料哭 1.0.100 下载</title>
+<title>资料哭 1.0.86 下载</title>
 <style>
   :root{
     --bg:#FBF8F3;--card:#FFFFFF;--ink:#2B2622;--sub:#8A8178;--line:#EFE8DE;
@@ -44,13 +44,17 @@
   a.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand);margin-top:8px;font-size:13px;height:40px}
   .note{font-size:11.5px;color:var(--sub);line-height:1.7;text-align:center;margin-top:22px}
   .note code{background:#F2ECE3;border-radius:5px;padding:1px 5px;font-size:11px}
+  .hash{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:14px}
+  .hash summary{cursor:pointer;text-align:center}
+  .hash p{margin:8px 0 0;word-break:break-all}
+  .hash code{background:#F2ECE3;border-radius:5px;padding:1px 5px;font-size:11px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="head">
     <div class="logo">哭</div>
-    <h1>资料哭 1.0.100</h1>
+    <h1>资料哭 1.0.86</h1>
     <p class="sub">课程资料 · 课堂录音转写 · 离线刷题<br>本地优先，资料不上云</p>
   </div>
 
@@ -63,11 +67,11 @@
       <div class="ico">🤖</div>
       <div class="meta">
         <div class="t">安卓版<span class="tag" id="tagA" style="display:none">当前设备</span></div>
-        <div class="d">arm64 · 67 MB · 需 Android 7.0+<br>语音模型首次使用时单独下载</div>
+        <div class="d">arm64 · 282 MB · 需 Android 7.0+<br>无彩蛋版 · 本地离线使用</div>
       </div>
     </div>
-    <a class="btn" id="dlA" href="https://github.com/yangzhisheng594-ux/zlk-assets/releases/download/pkgs/ziliaoku-1.0.100-android-shell.apk">下载 APK</a>
-    <a class="btn ghost" id="mirA" href="https://ghfast.top/https://github.com/yangzhisheng594-ux/zlk-assets/releases/download/pkgs/ziliaoku-1.0.100-android-shell.apk">下不动？走镜像</a>
+    <a class="btn" id="dlA" href="https://github.com/yangzhisheng594-ux/ziliaoku-release/releases/download/v1.0.86/ziliaoku-1.0.86-android-arm64.apk">下载 APK</a>
+    <a class="btn ghost" id="mirA" href="https://gh-proxy.com/https://github.com/yangzhisheng594-ux/ziliaoku-release/releases/download/v1.0.86/ziliaoku-1.0.86-android-arm64.apk">下不动？走镜像</a>
   </div>
 
   <div class="card" id="cardWindows">
@@ -75,17 +79,19 @@
       <div class="ico">💻</div>
       <div class="meta">
         <div class="t">电脑版<span class="tag" id="tagW" style="display:none">当前设备</span></div>
-        <div class="d">Windows x64 · 21 MB · 需 Win10 及以上<br>语音包 / OCR 包首次使用时单独下载</div>
+        <div class="d">Windows 版内测中<br>暂不开放公开下载</div>
       </div>
     </div>
-    <a class="btn" id="dlW" href="https://github.com/yangzhisheng594-ux/zlk-assets/releases/download/pkgs/ziliaoku-1.0.100-windows-shell.exe">下载安装包</a>
-    <a class="btn ghost" id="mirW" href="https://ghfast.top/https://github.com/yangzhisheng594-ux/zlk-assets/releases/download/pkgs/ziliaoku-1.0.100-windows-shell.exe">下不动？走镜像</a>
   </div>
 
   <p class="note">
     安卓首次安装需允许「安装未知来源应用」<br>
-    版本 1.0.100 · 遇到问题找 <code>狮山优校通</code>
+    版本 1.0.86（无彩蛋版，对外下载） · 遇到问题找 <code>狮山优校通</code>
   </p>
+  <details class="hash">
+    <summary>安装包校验（SHA256）</summary>
+    <p>安卓 arm64：<code>4b32bc8500f0afdf57ad04463279afeed13da1c69fc848153a5510bae89a1fd3</code></p>
+  </details>
 </div>
 
 <script>
